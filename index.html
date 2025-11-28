@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Rahma Dini ❤️</title>
+    <style>
+        /* CSS: Bagian untuk mempercantik tampilan */
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            background-color: #ffe6e6;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-family: 'Fredoka One', cursive;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .gif-container img {
+            width: 150px;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative; /* Penting untuk tombol kabur */
+            height: 60px; /* Space biar tombol gak numpuk */
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3);
+        }
+
+        #noBtn {
+            background-color: #e0e0e0;
+            color: #333;
+            position: absolute; /* Biar bisa dipindah-pindah */
+        }
+
+        /* Halaman Kedua (Pesan Rahasia) */
+        #messagePage {
+            display: none; /* Disembunyikan dulu */
+        }
+
+        /* Animasi Hati Background */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            opacity: 0.5;
+            animation: float 6s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="container" id="mainPage">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2Q3ZnZlZnZlZnZlZnZlZnZlZnZlZnZlZnZlZnZlZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Cat">
+        </div>
+        <h1>Hai, Rahma Dini! ❤️</h1>
+        <p>Aku mau tanya sesuatu nih...</p>
+        <p style="font-weight: bold; font-size: 1.3rem;">Kamu sayang gak sama aku?</p>
+        
+        <div class="btn-group">
+            <button id="yesBtn" onclick="terimaCinta()">Sayang Banget!</button>
+            <button id="noBtn" onmouseover="kabur()" onclick="kabur()">Enggak :P</button>
+        </div>
+    </div>
+
+    <div class="container" id="messagePage">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" alt="Hug">
+        </div>
+        <h1>Yeaaay! 🥰</h1>
+        <p>Makasih yaa udah sayang sama aku.</p>
+        <p>Kamu itu spesial banget buat aku, Rahma.<br>
+           Jangan ngambek-ngambek terus yaa! 🌹</p>
+        <p style="font-size: 0.9rem; color: #888;">Made with ❤️ for Rahma Dini</p>
+    </div>
+
+    <script>
+        // JAVASCRIPT: Otak dari websitenya
+
+        function kabur() {
+            var noBtn = document.getElementById("noBtn");
+            
+            // Hitung posisi acak
+            var x = Math.random() * (window.innerWidth - noBtn.offsetWidth) - (window.innerWidth / 2);
+            var y = Math.random() * (window.innerHeight - noBtn.offsetHeight) - (window.innerHeight / 2);
+            
+            // Batasi biar gak terlalu jauh kaburnya
+            if (x > 150) x = 150;
+            if (x < -150) x = -150;
+            if (y > 200) y = 200;
+            if (y < -200) y = -200;
+
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function terimaCinta() {
+            document.getElementById("mainPage").style.display = "none";
+            document.getElementById("messagePage").style.display = "block";
+            createHearts();
+        }
+
+        // Fungsi bikin hujan hati
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            for (let i = 0; i < 20; i++) {
+                let heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.className = 'heart';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+                heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        // Jalankan hujan hati dikit di awal
+        setInterval(() => {
+            let heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 5 + 3 + 's';
+            document.getElementById('hearts-container').appendChild(heart);
+            
+            // Hapus hati setelah selesai animasi biar gak berat
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }, 500);
+
+    </script>
+</body>
+</html>
